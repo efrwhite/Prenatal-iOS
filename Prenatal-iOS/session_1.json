@@ -304,6 +304,11 @@
                                         }
                                     },
                                     {
+                                        "text": {
+                                            "data": ""
+                                        }
+                                    },
+                                    {
                                         "title": {
                                             "data": "Needs"
                                         }
@@ -327,6 +332,11 @@
                                     {
                                         "text": {
                                             "data": "The adults who cared for us taught us what happens when we need care, comfort, help, or have big feelings. Tap a card to reflect."
+                                        }
+                                    },
+                                    {
+                                        "text": {
+                                            "data": ""
                                         }
                                     },
                                     {
@@ -356,6 +366,11 @@
                                         }
                                     },
                                     {
+                                        "text": {
+                                            "data": ""
+                                        }
+                                    },
+                                    {
                                         "title": {
                                             "data": "Help"
                                         }
@@ -379,6 +394,11 @@
                                     {
                                         "text": {
                                             "data": "The adults who cared for us taught us what happens when we need care, comfort, help, or have big feelings. Tap a card to reflect."
+                                        }
+                                    },
+                                    {
+                                        "text": {
+                                            "data": ""
                                         }
                                     },
                                     {
@@ -526,7 +546,7 @@
                 {
                     "chips": {
                         "multiSelect": false,
-                        "savedName": "",
+                        "savedName": "_one_message_chip",
                         "choices": [
                             "Carry forward", "Change", "Leave behind"
                         ]

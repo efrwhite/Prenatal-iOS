@@ -15,11 +15,11 @@ struct SessionView: View {
     // Scales based on user-selected text size; can't be static (fails in runtime)
     // body used as the baseline arbitrarily here, but that sounds fine...?
     @ScaledMetric(relativeTo: .body) var scaledMargin = margin // Can't go in environment itself, sadly
-    
+
     @Environment(SessionState.self) private var sessionState
-    
+
     @State private var audioButtonText = "Listen"
-    
+
     var body: some View {
         VStack {
             // The header, which consists of the title, progress bar, and navigation controls
@@ -77,9 +77,9 @@ struct SessionView: View {
                     }
                 }
             //}
-            
+
             Spacer() // Divides body and footer
-            
+
             // The footer, which currently only consists of what's dubbed the "Action Button"
             ActionButtonView(actionButton: sessionState.page.actionButton)
         }

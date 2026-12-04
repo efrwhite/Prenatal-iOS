@@ -10,7 +10,7 @@ struct SessionPage: Decodable, Identifiable, Equatable {
     let progress: Double
     let blocks: [PageBlock]
     let actionButton: ActionButton
-    
+
     // Assigns JSON keys to different names than the Swift variables
     enum CodingKeys: String, CodingKey {
         // Feels more appropriate to have it called "uuid" in the JSON

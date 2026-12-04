@@ -13,7 +13,7 @@ struct ActionButton: Decodable, Equatable {
     let customText: String?
     let customDestination: Int?
     let subscriptText: String?
-    
+
     // Assigns JSON keys to different names than the Swift variables
     enum CodingKeys: String, CodingKey {
         case type

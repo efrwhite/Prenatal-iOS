@@ -7,18 +7,18 @@
 import SwiftUI
 
 struct ActionButtonView: View {
-    
+
+    let actionButton: ActionButton // TODO maybe this can be ascertained from state instead of passed?
+
     @Environment(SessionState.self) private var sessionState
-    
-    let actionButton: ActionButton
-    
+
     var body: some View {
         VStack {
             getButton()
             Text(actionButton.subscriptText ?? "") // TODO May be a nicer way to check for this?
         }
     }
-    
+
     @ViewBuilder private func getButton() -> some View {
         switch actionButton.type {
         case .next:
@@ -55,7 +55,7 @@ struct ActionButtonView: View {
             }
         }
     }
-    
+
     @ViewBuilder
     private static func singleButton(text: String) -> some View {
         Text(text)
