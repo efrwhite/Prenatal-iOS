@@ -9,7 +9,7 @@ struct FlattenedListElement: Hashable, Identifiable, Equatable {
     let listType: ListType
     let elementNumber: Int
     let block: PageBlock
-    
+
     // Enables Identifiable; works because Hashables are able to be used as identifiers
     var id: Self {
         self

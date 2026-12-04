@@ -8,17 +8,17 @@ import SwiftUI
 
 @main struct SingleSessionDemo: App {
     @State private var sessionState: SessionState!
-    
+
     let session: Session?
     let error: String?
-    
+
     init() {
         guard let sessionFileURL = Bundle.main.url(forResource: "session_1", withExtension: "json") else {
             session = nil
             error = "Failed to get session!"
             return
         }
-        
+
         // Open the file into raw data
         // Not sure if mappedIfSafe is useful, frankly
         guard let fileContents = try? Data(contentsOf: sessionFileURL, options: .mappedIfSafe) else {
@@ -40,7 +40,7 @@ import SwiftUI
             error = nil
         }
     }
-    
+
     var body: some Scene {
         WindowGroup {
             // No logic in this demo besides showing our one session
