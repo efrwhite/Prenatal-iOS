@@ -32,41 +32,32 @@ struct AccordionView: View {
         // Keeps an explicit one-row configuration, rather than wrapping
         HStack(alignment: .center) {
             ForEach (choices) { choice in
-                // It's seemingly not possible to ForEach key,value pairs, so we need to re-get the value
-                let isSelected = currentChoice == choice
-                let textColor = isSelected ? Color.white : Color.black
-                let bgColor = isSelected ? Color.blue : Color.gray
+                // A manually-created binding, since toggle state is temporary and shared
+                let selected = Binding<Bool>(
+                    get: { currentChoice == choice },
+                    set: { currentChoice = $0 ? choice : nil }
+                )
 
-                Button(action: { onPressed(choice: choice) }) {
-                    VStack {
-                        Text("TODO").bold() // TODO replace with icon?
-                        Text(choice.label) // TODO this doesn't wrap for some reason
-                            //.fixedSize(horizontal: false, vertical: true)
-                            //.multilineTextAlignment(.center)
-                            //.padding()
-                            //.minimumScaleFactor(0.5)
-                            //.lineLimit(2)
-                    }
-                    .padding()
-                    // Keeps all item heights equal to the tallest item's height
-                    .background {
-                        GeometryReader { proxy in
-                            Color.clear.preference(
-                                key: AccordionCardHeight.self,
-                                value: proxy.size.height
-                            )
+                Toggle(choice.label, isOn: selected)
+                    .toggleStyle(TabledToggleButtonStyle() {
+                        VStack {
+                            // Spacers seem to be necessary, or else the stretched space isn't clickable
+                            Spacer()
+                            Text("TODO").bold() // TODO replace with icon?
+                            Text(choice.label) // TODO this wraps too much for some reason
+                                //.fixedSize(horizontal: false, vertical: true)
+                                //.multilineTextAlignment(.center)
+                                //.padding()
+                                //.minimumScaleFactor(0.5)
+                                //.lineLimit(2)
+                            Spacer()
                         }
-                    }
-                    .onPreferenceChange(AccordionCardHeight.self) {
-                        maxCardHeight = $0
-                    }
-                    // Keeps all item widths even (and applies above height)
-                    .frame(maxWidth: .infinity, maxHeight: maxCardHeight)
-                    .foregroundStyle(textColor)
-                    .background(RoundedRectangle(cornerRadius: 4).fill(bgColor))
-                }
+                    })
             }
         }
+        // Fixed-height Row + "infinite" height buttons = buttons as tall as their tallest sibling
+        // That said, for some reason the excess interact range fails outside the HStack...
+        .fixedSize(horizontal: false, vertical: true)
 
         // Spacer between the choices and information
         Spacer().frame(height: scaledMargin) // Will be this height, not infinite
@@ -79,13 +70,5 @@ struct AccordionView: View {
                 PageBlockView(block: element)
             }
         }
-    }
-}
-
-struct AccordionCardHeight: PreferenceKey {
-    static var defaultValue: CGFloat = 60 // Arbitrary
-
-    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
-        value = max(value, nextValue())
     }
 }

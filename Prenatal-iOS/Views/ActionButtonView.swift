@@ -15,6 +15,7 @@ struct ActionButtonView: View {
     var body: some View {
         VStack {
             getButton()
+                .buttonStyle(TabledFilledStyle())
             Text(actionButton.subscriptText ?? "") // TODO May be a nicer way to check for this?
         }
     }
@@ -23,47 +24,36 @@ struct ActionButtonView: View {
         switch actionButton.type {
         case .next:
             Button(action: sessionState.nextPage) {
-                Self.singleButton(text: actionButton.text)
+                Text(actionButton.text)
             }
         case .skipOrNext:
             HStack {
                 Button(action: sessionState.skip) {
-                    Self.singleButton(text: "Skip")
+                    Text("Skip")
                 }
                 Button(action: sessionState.nextPage) {
-                    Self.singleButton(text: actionButton.text)
+                    Text(actionButton.text)
                 }
             }
         case .customOrNext:
             HStack {
                 if (actionButton.customText != nil) {
                     Button(action: { sessionState.goToPage(newPage: actionButton.customDestination) }) {
-                        Self.singleButton(text: actionButton.customText!)
+                        Text(actionButton.customText!)
                     }
                 }
                 Button(action: sessionState.nextPage) {
-                    Self.singleButton(text: actionButton.text)
+                    Text(actionButton.text)
                 }
             }
         case .custom:
             Button(action: { sessionState.goToPage(newPage: actionButton.destination) }) {
-                Self.singleButton(text: actionButton.text)
+                Text(actionButton.text)
             }
         case .finish:
             Button(action: sessionState.reset) {
-                Self.singleButton(text: /*actionButton.text*/"Reset") // TODO change the text ofc
+                Text(/*actionButton.text*/"Reset") // TODO change the text ofc
             }
         }
-    }
-
-    @ViewBuilder
-    private static func singleButton(text: String) -> some View {
-        Text(text)
-            .fixedSize(horizontal: false, vertical: true)
-            .multilineTextAlignment(.center)
-            .padding()
-            .frame(maxWidth: .infinity, maxHeight: 40)
-            .foregroundStyle(Color.black)
-            .background(RoundedRectangle(cornerRadius: 4).fill(Color.blue))
     }
 }
