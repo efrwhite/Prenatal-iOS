@@ -17,31 +17,32 @@ struct InputView: View {
 
     // The String that's in the text field is intrinsic, so no args are needed
     func onChanged() {
-        // TODO Could remove (by setting the state to nil) but is that worth doing here...?
+        // TODO Could remove (by setting the state to nil) if empty, but is that worth doing here...?
         sessionState.setBlockState(key: savedName, blockState: blockState)
     }
 
     var body: some View {
-        // The raw inclusion of Form makes the field look nice, but it scales infinitely vertically...
-        //Form {
-            // TODO Make this respect the size property somehow
-
-            TextField(watermark, text: $blockState.inputText)
-                .focused($isFocused)
-                // Does not fire on initial load
-                .onChange(of: isFocused, initial: false) { (wasFocused, isFocused) in
-                    // We only want to process changes on focus loss
-                    // I think the wasFocused is redundant on a bool, but just to be sure...
-                    if !isFocused && wasFocused {
-                        onChanged() // TODO This works on pressing Enter but not on pressing "Save my note"...
-                    }
+        // TODO Make this respect the size property somehow
+        TextField(watermark, text: $blockState.inputText)
+            .focused($isFocused)
+            // Does not fire on initial load
+            .onChange(of: blockState.inputText, initial: false) { (oldText, newText) in
+                // Whenever the input is changed, it's saved into the block state
+                // This works even if you type and immediately press skip or save
+                if oldText != newText { // This seems redundant, but just in case...
+                    onChanged()
                 }
-                .onAppear() {
-                    let storedState = sessionState.blockStates[savedName] as? InputState
-                    if (storedState != nil) {
-                        blockState = storedState!
-                    }
+            }
+            .onAppear() {
+                let storedState = sessionState.blockStates[savedName] as? InputState
+                if (storedState != nil) {
+                    blockState = storedState!
                 }
-        //}
+            }
+            .padding()
+            // Assumedly a frame would help set the right height...?
+            .frame(maxWidth: .infinity)
+            // Background shape likely has to vary by size (a capsule looks wrong at taller heights)
+            .background(Capsule().stroke(Color.gray))
     }
 }
