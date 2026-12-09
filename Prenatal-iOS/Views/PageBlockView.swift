@@ -48,8 +48,8 @@ struct PageBlockView: View {
         case let .input(size, savedName, watermark):
             //Text("TODO implement Input").bold()
             InputView(size: size, savedName: savedName, watermark: watermark)
-        case let .navigationButton(text, destination): // TODO Remove if never needed
-            Text("TODO implement NavigationButton").bold()
+        case let .navigationButton(text, destination):
+            NavigationButtonView(text: text, destination: destination)
         case let .showIfSaved(check, elements):
             Text("TODO implement ShowIfSaved").bold()
         }
