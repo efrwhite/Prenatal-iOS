@@ -39,8 +39,8 @@ struct PageBlockView: View {
             ListView(elements: block.flattened)
         case .horizontalRule:
             Divider()
-        case let .boxedText(background, data):
-            Text("TODO implement BoxedText").bold()
+        case let .boxed(backgroundColor, elements):
+            BoxedView(backgroundColor: backgroundColor, elements: elements)
         case let .chips(savedName, displayType, choices, multiSelect):
             ChipsView(savedName: savedName, displayType: displayType, choices: choices, multiSelect: multiSelect)
         case let .accordion(displayType, choices, defaultElements):
