@@ -14,6 +14,7 @@ import SwiftUI
 
     init() {
         guard let sessionFileURL = Bundle.main.url(forResource: "session_1", withExtension: "json") else {
+        //guard let sessionFileURL = Bundle.main.url(forResource: "session_2", withExtension: "json") else {
             session = nil
             error = "Failed to get session!"
             return
