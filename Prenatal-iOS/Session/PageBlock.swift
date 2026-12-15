@@ -14,9 +14,9 @@ enum PageBlock: Decodable, Hashable, Identifiable, Equatable {
     case horizontalRule
 
     case boxedText(backgroundColor: String, data: String) // is color a String, though?
-    case chips(multiSelect: Bool, savedName: String, choices: [String])
-    case accordion(choices: [AccordionChoice], defaultElements: [PageBlock])
-    case input(size: String, savedName: String, watermark: String) // is size a String, though?
+    case chips(savedName: String, displayType: DisplayType, choices: [String], multiSelect: Bool)
+    case accordion(displayType: DisplayType, choices: [AccordionChoice], defaultElements: [PageBlock])
+    case input(savedName: String, size: String, watermark: String) // is size a String, though?
     case navigationButton(text: String, destination: Int)
     case showIfSaved(check: [String], elements: [PageBlock])
 

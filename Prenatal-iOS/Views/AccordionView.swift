@@ -8,6 +8,7 @@ import SwiftUI
 
 struct AccordionView: View {
 
+    let displayType: DisplayType
     let choices: [AccordionChoice]
     let defaultElements: [PageBlock]
 
@@ -28,9 +29,7 @@ struct AccordionView: View {
     }
 
     var body: some View {
-        // The choice selector that determines the shown information
-        // Keeps an explicit one-row configuration, rather than wrapping
-        HStack(alignment: .center) {
+        DisplayTypeView(displayType: displayType) {
             ForEach (choices) { choice in
                 // A manually-created binding, since toggle state is temporary and shared
                 let selected = Binding<Bool>(
@@ -40,16 +39,16 @@ struct AccordionView: View {
 
                 Toggle(choice.label, isOn: selected)
                     .toggleStyle(TabledToggleButtonStyle() {
-                        VStack {
+                        DisplayTypeSubview(displayType: displayType) {
                             // Spacers seem to be necessary, or else the stretched space isn't clickable
                             Spacer()
                             Text("TODO").bold() // TODO replace with icon?
                             Text(choice.label) // TODO this wraps too much for some reason
-                                //.fixedSize(horizontal: false, vertical: true)
-                                //.multilineTextAlignment(.center)
-                                //.padding()
-                                //.minimumScaleFactor(0.5)
-                                //.lineLimit(2)
+                            //.fixedSize(horizontal: false, vertical: true)
+                            //.multilineTextAlignment(.center)
+                            //.padding()
+                            //.minimumScaleFactor(0.5)
+                            //.lineLimit(2)
                             Spacer()
                         }
                     })

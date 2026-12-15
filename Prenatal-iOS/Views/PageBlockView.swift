@@ -41,13 +41,13 @@ struct PageBlockView: View {
             Divider()
         case let .boxedText(background, data):
             Text("TODO implement BoxedText").bold()
-        case let .chips(multiSelect, savedName, choices):
-            ChipsView(multiSelect: multiSelect, savedName: savedName, choices: choices)
-        case let .accordion(choices, defaultElements):
-            AccordionView(choices: choices, defaultElements: defaultElements)
-        case let .input(size, savedName, watermark):
+        case let .chips(savedName, displayType, choices, multiSelect):
+            ChipsView(savedName: savedName, displayType: displayType, choices: choices, multiSelect: multiSelect)
+        case let .accordion(displayType, choices, defaultElements):
+            AccordionView(displayType: displayType, choices: choices, defaultElements: defaultElements)
+        case let .input(savedName, size, watermark):
             //Text("TODO implement Input").bold()
-            InputView(size: size, savedName: savedName, watermark: watermark)
+            InputView(savedName: savedName, size: size, watermark: watermark)
         case let .navigationButton(text, destination):
             NavigationButtonView(text: text, destination: destination)
         case let .showIfSaved(check, elements):

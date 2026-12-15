@@ -7,8 +7,8 @@
 import SwiftUI
 
 struct InputView: View {
-    let size: String
     let savedName: String
+    let size: String
     let watermark: String
 
     @Environment(SessionState.self) private var sessionState

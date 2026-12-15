@@ -10,17 +10,21 @@ import Flow
 
 struct ChipsView: View {
 
-    @Environment(SessionState.self) private var sessionState
-    @State private var blockState: ChipsState
-
-    let multiSelect: Bool
     let savedName: String
+    let displayType: DisplayType
     let choices: [String]
+    let multiSelect: Bool
+    
+    @Environment(SessionState.self) private var sessionState
+    @State private var blockState : ChipsState
 
-    init(multiSelect: Bool, savedName: String, choices: [String]) {
-        self.multiSelect = multiSelect
+    // Initializer is necessary because blockState cannot be assigned referencing choices inline
+    init(savedName: String, displayType: DisplayType, choices: [String], multiSelect: Bool) {
         self.savedName = savedName
+        self.displayType = displayType
         self.choices = choices
+        self.multiSelect = multiSelect
+
         blockState = ChipsState(choices: choices)
     }
 
@@ -31,8 +35,7 @@ struct ChipsView: View {
     }
 
     var body: some View {
-        // Explicit two-axis alignment, so wrapped rows have proper relativity
-        HFlow(horizontalAlignment: .center, verticalAlignment: .center) {
+        DisplayTypeView(displayType: displayType) {
             ForEach (blockState.choices.keys, id: \.self) { choice in
                 let selected = blockState.toValueBinding(key: choice)
                 Toggle(choice, isOn: selected)
@@ -52,6 +55,8 @@ struct ChipsView: View {
             let storedState = sessionState.blockStates[savedName] as? ChipsState
             if (storedState != nil) {
                 blockState = storedState!
+            } else {
+                blockState = ChipsState(choices: choices)
             }
         }
     }
