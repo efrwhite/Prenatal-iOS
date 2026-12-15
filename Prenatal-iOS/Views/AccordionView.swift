@@ -65,8 +65,10 @@ struct AccordionView: View {
         // Docs say to use sections to group items in a LazyVStack,
         // though admittedly I'm not 100% sure this is what they meant...
         Section {
+            // TODO This is incredibly similar to SessionView; can we modularize it?
             ForEach(currentChoice?.elements ?? defaultElements) { element in
                 PageBlockView(block: element)
+                Spacer().frame(height: scaledMargin) // Will be this height, not infinite
             }
         }
     }
