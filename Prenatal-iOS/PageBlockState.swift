@@ -6,5 +6,5 @@
 //
 
 protocol PageBlockState {
-    func description() -> String
+    var description: String { get }
 }

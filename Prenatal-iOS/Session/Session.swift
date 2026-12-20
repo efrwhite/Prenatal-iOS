@@ -11,7 +11,7 @@ struct Session: Decodable, Identifiable, Equatable {
     let id: UUID
     let title: String
     let pages: [SessionPage]
-    
+
     // Assigns JSON keys to different names than the Swift variables
     enum CodingKeys: String, CodingKey {
         // Feels more appropriate to have it called "uuid" in the JSON

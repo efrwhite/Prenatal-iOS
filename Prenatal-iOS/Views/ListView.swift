@@ -7,9 +7,9 @@
 import SwiftUI
 
 struct ListView: View {
-        
+
     let elements: [FlattenedListElement]
-    
+
     var body: some View {
         // Docs say to use sections to group items in a LazyVStack,
         // though admittedly I'm not 100% sure this is what they meant...
@@ -17,12 +17,12 @@ struct ListView: View {
             ForEach(elements) { element in
                 // Ensure we don't have any padding for non-indicated lists
                 let bulletSize = .none ~= element.listType ? .zero : SessionView.margin // TODO not scaled
-                // Indent one text-scaled magin-width per level
+                // Indent one text-scaled margin-width per level
                 // Bullet itself precedes the block, thus level - 1,
                 let elementPadding = bulletSize * CGFloat(element.listLevel - 1)
                 
                 // HStack to keep the bullet and element horizontally adjacent
-                // Alignment keeps bullet in line with top of text rather than centered
+                // Alignment keeps bullet height aligned with text height instead of offset
                 // We're already handling horizontal spacing directly
                 HStack(alignment: .firstTextBaseline, spacing: .zero) {
                     // The bullet's textual representation (incl. nothing)
@@ -39,14 +39,14 @@ struct ListView: View {
             }
         }
     }
-    
+
     // External switch statement that returns a String for each bullet type
-    private static func getBulletText(_ inElement: FlattenedListElement) -> String {
-        switch inElement.listType {
+    private static func getBulletText(_ element: FlattenedListElement) -> String {
+        switch element.listType {
         case .bullet:
             "•"
         case .decimal:
-            inElement.elementNumber.description + "."
+            element.elementNumber.description + "."
         case .none:
             ""
         }

@@ -7,9 +7,9 @@
 import SwiftUI
 
 struct PageBlockView: View {
-        
+
     let block: PageBlock
-    
+
     var body: some View {
         switch block {
         case let .text(data):
@@ -35,20 +35,21 @@ struct PageBlockView: View {
             // rather than filling and disregarding it
                 .aspectRatio(contentMode: .fit)*/
             Text("TODO impement Image (" + name + ")").bold()
-        case .horizontalRule:
-            Divider()
         case .list:
             ListView(elements: block.flattened)
-        case let .boxedText(background, data):
-            Text("TODO implement BoxedText").bold()
-        case let .chips(multiSelect, savedName, choices):
-            ChipsView(multiSelect: multiSelect, savedName: savedName, choices: choices)
-        case let .accordion(placeAt, choices):
-            Text("TODO implement Accordion").bold()
-        case let .input(size, savedName, watermark):
-            Text("TODO implement Input").bold()
+        case .horizontalRule:
+            Divider()
+        case let .boxed(backgroundColor, elements):
+            BoxedView(backgroundColor: backgroundColor, elements: elements)
+        case let .chips(savedName, displayType, choices, multiSelect):
+            ChipsView(savedName: savedName, displayType: displayType, choices: choices, multiSelect: multiSelect)
+        case let .accordion(displayType, choices, defaultElements):
+            AccordionView(displayType: displayType, choices: choices, defaultElements: defaultElements)
+        case let .input(savedName, size, watermark):
+            //Text("TODO implement Input").bold()
+            InputView(savedName: savedName, size: size, watermark: watermark)
         case let .navigationButton(text, destination):
-            Text("TODO implement NavigationButton").bold()
+            NavigationButtonView(text: text, destination: destination)
         case let .showIfSaved(check, elements):
             Text("TODO implement ShowIfSaved").bold()
         }
@@ -64,6 +65,5 @@ struct PageBlockView: View {
             // Default error message from docs
             return AttributedString("Couldn't parse the string. \(error.localizedDescription)")
         }
-        
     }
 }
